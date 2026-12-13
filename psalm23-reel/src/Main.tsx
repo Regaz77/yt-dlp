@@ -19,6 +19,10 @@ const SCENES: Scene[] = [
   {img: 's1.jpg', start: 0, move: {from: [1.18, 0, 4], to: [1.06, 0, -2]}, focusY: 45},
   {img: 's2.jpg', start: g(2) - 0.55, move: {from: [1.08, 2, 2], to: [1.2, -1, -3]}, focusY: 42},
   {img: 's3.jpg', start: g(4) - 0.55, move: {from: [1.22, -2, -4], to: [1.08, 1, 2]}, focusY: 50},
+  {img: 's4.jpg', start: g(8) - 0.55, move: {from: [1.06, 0, 3], to: [1.22, 0, -2]}, focusY: 45},
+  {img: 's5.jpg', start: g(12) - 0.6, move: {from: [1.25, 1, -3], to: [1.08, -1, 3]}, focusY: 45},
+  {img: 's6.jpg', start: g(19) - 0.55, move: {from: [1.08, -2, 0], to: [1.2, 2, 2]}, focusY: 40},
+  {img: 's7.jpg', start: g(25) - 0.6, move: {from: [1.2, 0, 3], to: [1.05, 0, -1]}, focusY: 45},
 ];
 const T_IN = 0.7; // seconds of push-through
 
@@ -115,7 +119,7 @@ const LAYOUTS = [
 ];
 
 const GroupEl: React.FC<{gr: Group; t: number; fps: number; frame: number}> = ({gr, t, fps, frame}) => {
-  const exitDur = 0.4;
+  const exitDur = gr.exit;
   if (t < gr.start - 0.1 || t > gr.end + exitDur) return null;
   const out = interpolate(t, [gr.end, gr.end + exitDur], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.quad)});
   const L = LAYOUTS[gr.idx % LAYOUTS.length];
@@ -187,7 +191,7 @@ export const Main: React.FC<{proof: boolean}> = ({proof}) => {
   const leakX = interpolate(sinceCut, [0, 1.4], [-20, 120], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const musicVol = (f: number) => {
     const s = f / fps;
-    return 0.2 * Math.min(1, s / 2.5) * Math.min(1, Math.max(0, (end - s) / 3));
+    return 1.0 * Math.min(1, s / 2.5) * Math.min(1, Math.max(0, (end - s) / 3));
   };
   return (
     <AbsoluteFill style={{backgroundColor: '#0d0b09'}}>
@@ -205,8 +209,8 @@ export const Main: React.FC<{proof: boolean}> = ({proof}) => {
         <GroupEl key={gr.idx} gr={gr} t={t} fps={fps} frame={frame} />
       ))}
       <AbsoluteFill style={{backgroundColor: '#000', opacity: Math.max(fadeIn, fadeOut)}} />
-      <Audio src={staticFile('voice_paced.wav')} />
-      <Audio src={staticFile('music.mp3')} volume={musicVol} />
+      <Audio src={staticFile('voice_final.wav')} />
+      <Audio src={staticFile('music_final.wav')} volume={musicVol} />
     </AbsoluteFill>
   );
 };

@@ -38,7 +38,7 @@ export const GROUPS: string[] = [
 
 export type Word = {text: string; t: number; style: 'sans' | 'gold' | 'mint'};
 export type Line = Word[];
-export type Group = {lines: Line[]; start: number; end: number; idx: number};
+export type Group = {lines: Line[]; start: number; end: number; exit: number; idx: number};
 
 const clean = (s: string) => s.toLowerCase().replace(/[^a-z0-9']/g, '');
 const spoken = (data as {words: {w: string; t: number}[]}).words;
@@ -70,14 +70,16 @@ export const groups: Group[] = (() => {
       }
       lines.push(line);
     }
-    out.push({lines, start: lines[0][0].t, end: 0, idx});
+    out.push({lines, start: lines[0][0].t, end: 0, exit: 0.4, idx});
   });
   // a group holds until the next starts; if a real pause follows, fade early
   out.forEach((g, i) => {
     const last = g.lines[g.lines.length - 1];
     const lastT = last[last.length - 1].t;
     const next = out[i + 1]?.start ?? DURATION - 1.5;
-    g.end = Math.min(next, lastT + 1.6);
+    // leave before the next phrase arrives, but never before the last word has landed
+    g.end = Math.max(Math.min(next - 0.42, lastT + 1.6), lastT + 0.3);
+    g.exit = Math.max(0.14, Math.min(0.4, next - g.end - 0.02));
   });
   return out;
 })();
