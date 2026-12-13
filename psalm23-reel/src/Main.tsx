@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
+import {AbsoluteFill, Audio, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import {loadFont} from '@remotion/fonts';
 import {groups, Group, Word, DURATION} from './script';
 
@@ -72,21 +72,24 @@ const WordEl: React.FC<{w: Word; t: number; fps: number; frame: number}> = ({w, 
   const f = frame - Math.round((w.t - 0.06) * fps);
   if (f < 0) return <span style={{opacity: 0, display: 'inline-block', ...wordBase(w)}}>{w.text}</span>;
   const isEm = w.style !== 'sans';
-  const sp = spring({frame: f, fps, config: isEm ? {damping: 14, mass: 0.9, stiffness: 110} : {damping: 20, stiffness: 170}});
-  const blur = interpolate(sp, [0, 1], [isEm ? 22 : 14, 0]);
-  const y = interpolate(sp, [0, 1], [isEm ? 10 : 34, 0]);
-  const scale = interpolate(sp, [0, 1], [isEm ? 1.45 : 0.9, 1]);
-  const rot = isEm ? interpolate(sp, [0, 1], [-5, 0]) : 0;
-  const op = interpolate(f, [0, isEm ? 6 : 4], [0, 1], {extrapolateRight: 'clamp'});
-  // emphasis words keep a soft glow that breathes
-  const glow = isEm ? 0.35 + 0.15 * Math.sin((t - w.t) * 2.2) : 0;
+  // smooth, no-overshoot ease (no spring bounce)
+  const dur = isEm ? 16 : 12;
+  const p = interpolate(f, [0, dur], [0, 1], {extrapolateRight: 'clamp', easing: Easing.bezier(0.16, 1, 0.3, 1)});
+  const blur = (isEm ? 14 : 10) * (1 - p);
+  const y = (isEm ? 6 : 18) * (1 - p);
+  const scale = isEm ? 1.12 - 0.12 * p : 0.97 + 0.03 * p;
+  const rot = 0;
+  const op = interpolate(f, [0, isEm ? 8 : 6], [0, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)});
+  const glow = isEm ? 0.4 : 0;
   return (
     <span
       style={{
         display: 'inline-block',
         opacity: op,
         filter: `blur(${blur}px)`,
-        transform: `translateY(${y}px) scale(${scale}) rotate(${rot}deg)`,
+        transform: `translate3d(0, ${y}px, 0) scale(${scale}) rotate(${rot}deg)`,
+        willChange: 'transform, opacity, filter',
+        backfaceVisibility: 'hidden',
         transformOrigin: '50% 70%',
         textShadow: isEm
           ? `0 0 34px rgba(${w.style === 'gold' ? '245,210,120' : '120,240,170'},${glow}), 0 6px 26px rgba(0,0,0,.55)`
@@ -112,12 +115,12 @@ const LAYOUTS = [
 ];
 
 const GroupEl: React.FC<{gr: Group; t: number; fps: number; frame: number}> = ({gr, t, fps, frame}) => {
-  const exitDur = 0.32;
+  const exitDur = 0.4;
   if (t < gr.start - 0.1 || t > gr.end + exitDur) return null;
   const out = interpolate(t, [gr.end, gr.end + exitDur], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.quad)});
   const L = LAYOUTS[gr.idx % LAYOUTS.length];
   // slow upward float while on screen
-  const float = (t - gr.start) * -6;
+  const float = 0;
   const single = gr.lines.length === 1;
   return (
     <AbsoluteFill style={{alignItems: 'center', justifyContent: 'flex-start'}}>
@@ -129,8 +132,9 @@ const GroupEl: React.FC<{gr: Group; t: number; fps: number; frame: number}> = ({
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          transform: `translateY(${float - out * 40}px) scale(${(gr.idx === 0 ? 1.45 : 1) + out * 0.06})`,
-          filter: `blur(${out * 18}px)`,
+          transform: `translate3d(0, ${float - out * 24}px, 0) scale(${(gr.idx === 0 ? 1.45 : 1) + out * 0.04})`,
+          willChange: 'transform, opacity, filter',
+          filter: `blur(${out * 12}px)`,
           opacity: 1 - out,
         }}
       >
