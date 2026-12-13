@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#f6e7d3}
+#root{width:1920px;height:1080px;position:relative;overflow:hidden;font-family:'EB Garamond',serif}
+.scene{position:absolute;inset:0}
+.sc{position:absolute;inset:0}
+.sc svg{position:absolute;inset:-40px;width:2000px;height:1160px}
+.sun{position:absolute;border-radius:50%;filter:blur(2px)}
+.verse{position:absolute;left:0;top:0;width:1920px;height:1080px;display:flex;align-items:center;justify-content:center}
+.verse p{width:1280px;text-align:center;font-size:66px;line-height:1.35;color:#fffaf0;text-shadow:0 2px 24px rgba(40,30,20,.55),0 0 2px rgba(40,30,20,.5);font-style:italic}
+.w{display:inline-block}
+#title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fffaf0;text-shadow:0 2px 24px rgba(40,30,20,.5)}
+#title h1{font-size:150px;font-weight:500;letter-spacing:.04em}
+#title h2{font-size:44px;font-style:italic;font-weight:400;margin-top:10px;letter-spacing:.06em}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(30,20,10,.28) 0%,rgba(30,20,10,.32) 50%,rgba(30,20,10,.5) 100%)}
+#fade{position:absolute;inset:0;background:#1b1a22;opacity:0}
+.ripple{position:absolute;border:3px solid rgba(255,255,255,.5);border-radius:50%}
+.mote{position:absolute;width:8px;height:8px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 16px 6px rgba(255,220,140,.7)}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="52" data-width="1920" data-height="1080">
+
+<div id="sA" class="clip scene" data-start="0" data-duration="13" data-track-index="0"><div class="sc" style="background:linear-gradient(#f9d5b0,#fbe6c8 45%,#bfe0e8)">
+ <div class="sun" id="sunA" style="left:1300px;top:230px;width:260px;height:260px;background:radial-gradient(#fff6d8,#ffd9a0 60%,rgba(255,210,150,0))"></div>
+ <svg viewBox="0 0 1920 1080" preserveAspectRatio="none"><path class="h1" d="M-100 700 Q400 560 900 680 T1900 640 L2100 1100 L-100 1100Z" fill="#a9c79a"/><path class="h2" d="M-100 800 Q500 690 1000 790 T2000 760 L2100 1100 L-100 1100Z" fill="#86b07a"/><path class="h3" d="M-100 920 Q600 840 1100 920 T2050 890 L2100 1100 L-100 1100Z" fill="#6a9c64"/></svg></div></div>
+
+<div id="sB" class="clip scene" data-start="10.5" data-duration="11.5" data-track-index="1"><div class="sc" style="opacity:0;background:linear-gradient(#cfe6ee,#eaf3ee 48%,#7fb3c4 48%,#a8d0da)">
+ <svg viewBox="0 0 1920 1080" preserveAspectRatio="none"><path d="M-100 520 Q500 430 1000 500 T2000 470 L2000 560 L-100 560Z" fill="#8fb98a"/></svg>
+ <div class="ripple" id="r1" style="left:760px;top:760px;width:300px;height:60px"></div>
+ <div class="ripple" id="r2" style="left:1160px;top:700px;width:240px;height:48px"></div>
+ <div class="ripple" id="r3" style="left:420px;top:680px;width:200px;height:40px"></div></div></div>
+
+<div id="sC" class="clip scene" data-start="19.5" data-duration="13" data-track-index="2"><div class="sc" style="opacity:0;background:linear-gradient(#2c3e50,#49697a 55%,#8aa6a0)">
+ <svg viewBox="0 0 1920 1080" preserveAspectRatio="none"><path class="h1" d="M-100 700 Q400 560 900 680 T1900 640 L2100 1100 L-100 1100Z" fill="#2f4a4a"/><path class="h2" d="M-100 800 Q500 690 1000 790 T2000 760 L2100 1100 L-100 1100Z" fill="#243b3c"/><path class="h3" d="M-100 920 Q600 840 1100 920 T2050 890 L2100 1100 L-100 1100Z" fill="#1a2d30"/></svg>
+ <svg viewBox="0 0 1920 1080" preserveAspectRatio="none"><path d="M880 1100 L1040 1100 L990 700 L930 700Z" fill="rgba(255,226,160,.35)"/></svg>
+ <div class="sun" id="lightC" style="left:760px;top:560px;width:400px;height:300px;background:radial-gradient(rgba(255,230,170,.75),rgba(255,230,170,0) 70%)"></div></div></div>
+
+<div id="sD" class="clip scene" data-start="29.5" data-duration="10.5" data-track-index="3"><div class="sc" style="opacity:0;background:radial-gradient(ellipse at 50% 60%,#e8b97a,#9a6a45 55%,#4a3028)">
+ <svg viewBox="0 0 1920 1080"><rect x="360" y="700" width="1200" height="40" rx="8" fill="#6b4a32"/><rect x="420" y="740" width="30" height="340" fill="#5a3d29"/><rect x="1470" y="740" width="30" height="340" fill="#5a3d29"/>
+ <path d="M900 700 L920 600 L1000 600 L1020 700Z" fill="#f2d79b"/><ellipse cx="960" cy="600" rx="40" ry="8" fill="#c9482c"/>
+ <path d="M940 600 q20 -60 20 -80 q30 40 20 80z" fill="#ffd27a"/></svg>
+ <div class="sun" id="glowD" style="left:660px;top:380px;width:600px;height:500px;background:radial-gradient(rgba(255,210,120,.6),rgba(255,210,120,0) 70%)"></div></div></div>
+
+<div id="sE" class="clip scene" data-start="37.5" data-duration="14.5" data-track-index="4"><div class="sc" style="opacity:0;background:linear-gradient(#f7c98f,#fbe3b8 50%,#f9efd2)">
+ <div class="sun" id="sunE" style="left:760px;top:260px;width:400px;height:400px;background:radial-gradient(#fffbe8,#ffe6a8 55%,rgba(255,230,160,0))"></div>
+ <svg viewBox="0 0 1920 1080" preserveAspectRatio="none"><path class="h1" d="M-100 700 Q400 560 900 680 T1900 640 L2100 1100 L-100 1100Z" fill="#b7cf8e"/><path class="h2" d="M-100 800 Q500 690 1000 790 T2000 760 L2100 1100 L-100 1100Z" fill="#8fb871"/><path class="h3" d="M-100 920 Q600 840 1100 920 T2050 890 L2100 1100 L-100 1100Z" fill="#6e9f5c"/></svg>
+ <svg viewBox="0 0 1920 1080"><path d="M760 1100 L1160 1100 L1000 690 L920 690Z" fill="rgba(255,244,210,.45)"/><rect x="900" y="620" width="120" height="75" fill="#f3e3c8"/><path d="M885 622 L960 560 L1035 622Z" fill="#b5654a"/><rect x="945" y="650" width="30" height="45" fill="#8a5a3c"/></svg>
+ <div class="mote" id="m1" style="left:600px;top:760px"></div><div class="mote" id="m2" style="left:1300px;top:700px"></div><div class="mote" id="m3" style="left:900px;top:820px"></div></div></div>
+
+<div id="vig" class="clip" data-start="0" data-duration="52" data-track-index="6"></div>
+<div id="title" class="clip" data-start="1.6" data-duration="5.2" data-track-index="7"><h1>Psalm 23</h1><h2>A Psalm of David</h2></div>
+<div id="v1" class="clip verse" data-start="6.06" data-duration="3.63" data-track-index="5"><p><span class="w" id="v1w0">The</span> <span class="w" id="v1w1">Lord</span> <span class="w" id="v1w2">is</span> <span class="w" id="v1w3">my</span> <span class="w" id="v1w4">shepherd;</span> <span class="w" id="v1w5">I</span> <span class="w" id="v1w6">shall</span> <span class="w" id="v1w7">not</span> <span class="w" id="v1w8">want.</span></p></div>
+<div id="v2" class="clip verse" data-start="9.74" data-duration="6.03" data-track-index="5"><p><span class="w" id="v2w0">He</span> <span class="w" id="v2w1">maketh</span> <span class="w" id="v2w2">me</span> <span class="w" id="v2w3">to</span> <span class="w" id="v2w4">lie</span> <span class="w" id="v2w5">down</span> <span class="w" id="v2w6">in</span> <span class="w" id="v2w7">green</span> <span class="w" id="v2w8">pastures:</span> <span class="w" id="v2w9">he</span> <span class="w" id="v2w10">leadeth</span> <span class="w" id="v2w11">me</span> <span class="w" id="v2w12">beside</span> <span class="w" id="v2w13">the</span> <span class="w" id="v2w14">still</span> <span class="w" id="v2w15">waters.</span></p></div>
+<div id="v3" class="clip verse" data-start="15.82" data-duration="5.87" data-track-index="5"><p><span class="w" id="v3w0">He</span> <span class="w" id="v3w1">restoreth</span> <span class="w" id="v3w2">my</span> <span class="w" id="v3w3">soul:</span> <span class="w" id="v3w4">he</span> <span class="w" id="v3w5">leadeth</span> <span class="w" id="v3w6">me</span> <span class="w" id="v3w7">in</span> <span class="w" id="v3w8">the</span> <span class="w" id="v3w9">paths</span> <span class="w" id="v3w10">of</span> <span class="w" id="v3w11">righteousness</span> <span class="w" id="v3w12">for</span> <span class="w" id="v3w13">his</span> <span class="w" id="v3w14">name’s</span> <span class="w" id="v3w15">sake.</span></p></div>
+<div id="v4" class="clip verse" data-start="21.74" data-duration="9.79" data-track-index="5"><p><span class="w" id="v4w0">Yea,</span> <span class="w" id="v4w1">though</span> <span class="w" id="v4w2">I</span> <span class="w" id="v4w3">walk</span> <span class="w" id="v4w4">through</span> <span class="w" id="v4w5">the</span> <span class="w" id="v4w6">valley</span> <span class="w" id="v4w7">of</span> <span class="w" id="v4w8">the</span> <span class="w" id="v4w9">shadow</span> <span class="w" id="v4w10">of</span> <span class="w" id="v4w11">death,</span> <span class="w" id="v4w12">I</span> <span class="w" id="v4w13">will</span> <span class="w" id="v4w14">fear</span> <span class="w" id="v4w15">no</span> <span class="w" id="v4w16">evil:</span> <span class="w" id="v4w17">for</span> <span class="w" id="v4w18">thou</span> <span class="w" id="v4w19">art</span> <span class="w" id="v4w20">with</span> <span class="w" id="v4w21">me;</span> <span class="w" id="v4w22">thy</span> <span class="w" id="v4w23">rod</span> <span class="w" id="v4w24">and</span> <span class="w" id="v4w25">thy</span> <span class="w" id="v4w26">staff</span> <span class="w" id="v4w27">they</span> <span class="w" id="v4w28">comfort</span> <span class="w" id="v4w29">me.</span></p></div>
+<div id="v5" class="clip verse" data-start="31.58" data-duration="7.87" data-track-index="5"><p><span class="w" id="v5w0">Thou</span> <span class="w" id="v5w1">preparest</span> <span class="w" id="v5w2">a</span> <span class="w" id="v5w3">table</span> <span class="w" id="v5w4">before</span> <span class="w" id="v5w5">me</span> <span class="w" id="v5w6">in</span> <span class="w" id="v5w7">the</span> <span class="w" id="v5w8">presence</span> <span class="w" id="v5w9">of</span> <span class="w" id="v5w10">mine</span> <span class="w" id="v5w11">enemies:</span> <span class="w" id="v5w12">thou</span> <span class="w" id="v5w13">anointest</span> <span class="w" id="v5w14">my</span> <span class="w" id="v5w15">head</span> <span class="w" id="v5w16">with</span> <span class="w" id="v5w17">oil;</span> <span class="w" id="v5w18">my</span> <span class="w" id="v5w19">cup</span> <span class="w" id="v5w20">runneth</span> <span class="w" id="v5w21">over.</span></p></div>
+<div id="v6" class="clip verse" data-start="39.5" data-duration="8.8" data-track-index="5"><p><span class="w" id="v6w0">Surely</span> <span class="w" id="v6w1">goodness</span> <span class="w" id="v6w2">and</span> <span class="w" id="v6w3">mercy</span> <span class="w" id="v6w4">shall</span> <span class="w" id="v6w5">follow</span> <span class="w" id="v6w6">me</span> <span class="w" id="v6w7">all</span> <span class="w" id="v6w8">the</span> <span class="w" id="v6w9">days</span> <span class="w" id="v6w10">of</span> <span class="w" id="v6w11">my</span> <span class="w" id="v6w12">life:</span> <span class="w" id="v6w13">and</span> <span class="w" id="v6w14">I</span> <span class="w" id="v6w15">will</span> <span class="w" id="v6w16">dwell</span> <span class="w" id="v6w17">in</span> <span class="w" id="v6w18">the</span> <span class="w" id="v6w19">house</span> <span class="w" id="v6w20">of</span> <span class="w" id="v6w21">the</span> <span class="w" id="v6w22">Lord</span> <span class="w" id="v6w23">for</span> <span class="w" id="v6w24">ever.</span></p></div>
+
+<div id="fade" class="clip" data-start="0" data-duration="52" data-track-index="9"></div>
+
+<audio id="voice" data-start="1.5" data-duration="45.4" data-track-index="10" src="assets/voice.mp3" data-volume="1"></audio>
+<audio id="music" data-start="0" data-duration="52" data-track-index="11" src="assets/music.mp3" data-volume="0.28"></audio>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+gsap.set("#sA .sc",{opacity:0});tl.to("#sA .sc",{opacity:1,duration:0.05},0);
+tl.fromTo("#sA .sc",{scale:1.0},{scale:1.08,duration:13,ease:"none"},0);
+tl.to("#sA .sc",{opacity:0,duration:2,ease:"sine.inOut"},11);
+tl.to("#sunA",{y:-40,duration:13,ease:"none"},0);
+tl.fromTo("#sB .sc",{opacity:0,scale:1.05},{opacity:1,scale:1,duration:2,ease:"sine.inOut"},10.5);
+tl.to("#sB .sc",{scale:1.08,duration:11.5,ease:"none"},12.5);
+tl.fromTo(".ripple",{scale:.4,opacity:0},{scale:1.6,opacity:.8,duration:2.5,ease:"sine.out",stagger:.8,repeat:3,yoyo:false},11);
+tl.to("#sB .sc",{opacity:0,duration:2,ease:"sine.inOut"},20);
+tl.fromTo("#sC .sc",{opacity:0,scale:1},{opacity:1,scale:1.07,duration:2,ease:"sine.inOut"},19.5);
+tl.to("#sC .sc",{scale:1.12,duration:11,ease:"none"},21.5);
+tl.fromTo("#lightC",{opacity:.4},{opacity:1,duration:5,ease:"sine.inOut",yoyo:true,repeat:1},21);
+tl.to("#sC .sc",{opacity:0,duration:2,ease:"sine.inOut"},31);
+tl.fromTo("#sD .sc",{opacity:0,scale:1.06},{opacity:1,scale:1,duration:2,ease:"sine.inOut"},29.5);
+tl.fromTo("#glowD",{opacity:.5,scale:.9},{opacity:1,scale:1.15,duration:9,ease:"sine.inOut"},30);
+tl.to("#sD .sc",{opacity:0,duration:2,ease:"sine.inOut"},38);
+tl.fromTo("#sE .sc",{opacity:0,scale:1},{opacity:1,scale:1.08,duration:2.5,ease:"sine.inOut"},37.5);
+tl.to("#sE .sc",{scale:1.14,duration:12,ease:"none"},40);
+tl.fromTo("#sunE",{scale:.8,opacity:.6},{scale:1.2,opacity:1,duration:12,ease:"sine.inOut"},38);
+tl.fromTo(".mote",{y:0,opacity:0},{y:-120,opacity:1,duration:3,ease:"sine.inOut",stagger:.8,yoyo:true,repeat:1},40);
+// title
+tl.fromTo("#title h1",{opacity:0,y:30,scale:.94},{opacity:1,y:0,scale:1,duration:1.6,ease:"power2.out"},1.8);
+tl.fromTo("#title h2",{opacity:0,y:20},{opacity:1,y:0,duration:1.2,ease:"power2.out"},3.0);
+tl.to("#title",{opacity:0,duration:.9,ease:"sine.inOut"},5.7);
+tl.fromTo("#v1 .w",{opacity:0,y:18,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power2.out",stagger:0.34},6.06);
+tl.to("#v1 p",{opacity:0,y:-14,duration:0.6,ease:"sine.inOut"},9.09);
+tl.fromTo("#v2 .w",{opacity:0,y:18,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power2.out",stagger:0.35},9.74);
+tl.to("#v2 p",{opacity:0,y:-14,duration:0.6,ease:"sine.inOut"},15.17);
+tl.fromTo("#v3 .w",{opacity:0,y:18,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power2.out",stagger:0.34},15.82);
+tl.to("#v3 p",{opacity:0,y:-14,duration:0.6,ease:"sine.inOut"},21.09);
+tl.fromTo("#v4 .w",{opacity:0,y:18,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power2.out",stagger:0.31},21.74);
+tl.to("#v4 p",{opacity:0,y:-14,duration:0.6,ease:"sine.inOut"},30.93);
+tl.fromTo("#v5 .w",{opacity:0,y:18,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power2.out",stagger:0.31},31.58);
+tl.to("#v5 p",{opacity:0,y:-14,duration:0.6,ease:"sine.inOut"},38.85);
+tl.fromTo("#v6 .w",{opacity:0,y:18,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power2.out",stagger:0.3},39.5);
+tl.to("#v6 p",{opacity:0,y:-14,duration:0.6,ease:"sine.inOut"},47.7);
+
+// fade in/out
+tl.fromTo("#fade",{opacity:1},{opacity:0,duration:1.5,ease:"sine.out"},0);
+tl.to("#fade",{opacity:1,duration:3,ease:"sine.in"},49);
+window.__timelines["main"]=tl;tl.seek(0);
+</script></body></html>
