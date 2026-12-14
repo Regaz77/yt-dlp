@@ -41,12 +41,14 @@ export type Line = Word[];
 export type Group = {lines: Line[]; start: number; end: number; exit: number; idx: number};
 
 const clean = (s: string) => s.toLowerCase().replace(/[^a-z0-9']/g, '');
-const spoken = (data as {words: {w: string; t: number}[]}).words;
-export const DURATION: number = (data as {duration: number}).duration;
+type Timing = {words: {w: string; t: number}[]; duration: number};
+export const DURATION: number = (data as Timing).duration;
 
 const DISPLAY: Record<string, string> = {twentythree: '23'};
 
-export const groups: Group[] = (() => {
+export const buildGroups = (timing: Timing): Group[] => {
+  const spoken = timing.words;
+  const DURATION = timing.duration;
   let wi = 0;
   const out: Group[] = [];
   GROUPS.forEach((g, idx) => {
@@ -82,4 +84,6 @@ export const groups: Group[] = (() => {
     g.exit = Math.max(0.14, Math.min(0.4, next - g.end - 0.02));
   });
   return out;
-})();
+};
+
+export const groups: Group[] = buildGroups(data as Timing);
