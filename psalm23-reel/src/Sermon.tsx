@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, OffthreadVideo, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
+import {AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
 import {loadFont} from '@remotion/fonts';
 import timing from '../public/words_sermon.json';
 import {buildGroups, Group, Word} from './script';
@@ -20,11 +20,8 @@ const SERMON: string[] = [
   'about *sorom*',
   "because I've heard / some leaders say",
   'that the / *foundation*',
-  'of a community / is *taboo*',
+  'of our community / is *taboo*',
   'Shame fear / and *taboo*',
-  'Even during / *Sekrenyi*',
-  "festivals I've heard / people say this",
-  'shame fear / *taboo*',
   'So it has been / *rooted*',
   'in our / thinking',
   "The *kingdom's* / roots",
@@ -160,13 +157,62 @@ const GroupEl: React.FC<{gr: Group; t: number; fps: number; frame: number}> = ({
   );
 };
 
+// ---------- sound design ----------
+// each cue: file, the moment it should land (s), where that moment sits inside the file (s), volume
+type Cue = {file: string; at: number; hitInFile: number; vol: number; punch?: number};
+const CUT = 9.58; // jump cut where the Sekrenyi sentence was removed
+const SFX: Cue[] = [
+  // whooshes on the cut and on section changes
+  {file: 'whoosh', at: CUT, hitInFile: 0.38, vol: 0.5},
+  {file: 'whoosh', at: 35.62, hitInFile: 0.38, vol: 0.4},
+  {file: 'whoosh', at: 53.6, hitInFile: 0.38, vol: 0.4},
+  // deep booms under the strongest words
+  ...[6.34, 19.02, 30.02, 50.46, 66.9, 78.36, 87.22].map((at) => ({file: 'boom', at, hitInFile: 0.0, vol: 0.6, punch: 1})),
+  // risers into the two declarations
+  {file: 'riser', at: 64.74, hitInFile: 3.0, vol: 0.35},
+  {file: 'riser', at: 83.44, hitInFile: 3.0, vol: 0.35},
+  // shimmer on love / God / truth
+  ...[16.16, 37.04, 89.54, 92.44].map((at) => ({file: 'shimmer', at, hitInFile: 0.39, vol: 0.9})),
+];
+
+const SfxTrack: React.FC<{fps: number}> = ({fps}) => (
+  <>
+    {SFX.map((c, i) => {
+      const from = Math.max(0, Math.round((c.at - c.hitInFile - 0.02) * fps));
+      return (
+        <Sequence key={i} from={from} layout="none">
+          <Audio src={staticFile(`sfx/${c.file}.mp3`)} volume={c.vol} />
+        </Sequence>
+      );
+    })}
+  </>
+);
+
+// camera punch on every boom, and a zoom-settle over the jump cut so it reads as an edit
+const camera = (t: number) => {
+  let s = 1;
+  for (const c of SFX) {
+    if (!c.punch) continue;
+    const d = t - c.at;
+    if (d >= 0 && d < 1.2) s += 0.045 * Math.exp(-d * 4) * Math.min(1, d / 0.05);
+  }
+  const dc = t - CUT;
+  if (dc >= 0 && dc < 0.6) s += 0.08 * (1 - Easing.out(Easing.cubic)(dc / 0.6));
+  return s;
+};
+
 export const Sermon: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
+  const dc = t - CUT;
+  const cutBlur = dc >= 0 && dc < 0.25 ? 6 * (1 - dc / 0.25) : 0;
   return (
     <AbsoluteFill style={{backgroundColor: '#000'}}>
-      <OffthreadVideo src={staticFile('sermon.mp4')} />
+      <AbsoluteFill style={{transform: `scale(${camera(t)})`, filter: cutBlur ? `blur(${cutBlur}px)` : undefined}}>
+        <OffthreadVideo src={staticFile('sermon_cut.mp4')} />
+      </AbsoluteFill>
+      <SfxTrack fps={fps} />
       {/* soft shade behind the caption band so white text always reads */}
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 48%, rgba(0,0,0,.38) 60%, rgba(0,0,0,.38) 70%, rgba(0,0,0,0) 82%)'}} />
       {groups.map((gr) => (
