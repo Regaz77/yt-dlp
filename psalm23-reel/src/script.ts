@@ -46,12 +46,12 @@ export const DURATION: number = (data as Timing).duration;
 
 const DISPLAY: Record<string, string> = {twentythree: '23'};
 
-export const buildGroups = (timing: Timing): Group[] => {
+export const buildGroups = (timing: Timing, list: string[] = GROUPS): Group[] => {
   const spoken = timing.words;
   const DURATION = timing.duration;
   let wi = 0;
   const out: Group[] = [];
-  GROUPS.forEach((g, idx) => {
+  list.forEach((g, idx) => {
     const lines: Line[] = [];
     // keep multi-word emphasis spans together
     const raw = g.split('/').map((l) => l.trim());
